@@ -5,37 +5,45 @@ POSSE図書館の貸し出しアプリに、利用者から5つのバグ報告�
 - 時間は45分です。環境構築（README.md の手順）は、45分が始まる前に済ませておきます
 - AI は使いません（ChatGPT・Claude・Gemini・Copilot、エディターや検索結果に出る AI の答えも含む）
 - 見てよいもの：教材サイト（スライド・練習場を含む）、自分の POSSE課題のリポジトリ、Laravel と PostgreSQL の公式ドキュメント
-- アプリの画面・テーブル・見本のデータは「アプリの概要.md」にまとめてあります
+- アプリの画面・テーブル・見本のデータは「app-overview.md」にまとめてあります
 
 ## 進め方
 
 1. バグ報告を読み、ブラウザ（http://localhost:8081）で同じ症状が出るか確かめる
 2. 原因になっているコードを探して直す。どの Case も、直すのは数行です
-3. その Case のテストを流して確かめる
+3. その Case のテストを流して確かめる。流すコマンドは、Case ごとに書いてあります（Case1 なら次のコマンド）
 
-```bash
-docker compose exec app php artisan test --filter Case1
+```
+docker compose exec app php artisan test --filter=Case1Test
 ```
 
-最後に、全部のテストを流します。直していない Case のテストは落ちたままで構いません。`AppFeaturesTest`（いま動いているほかの機能のテスト）は、最初から通っています。直したあとも通ったままにしてください。
+最後に、全部のテストを流します。直していない Case のテストは落ちたままで構いません。
 
-```bash
+```
 docker compose exec app php artisan test
 ```
+
+`AppFeaturesTest`（いま動いているほかの機能のテスト）は、最初から通っています。直したあとも通ったままか、次のコマンドで確かめます。
+
+```
+docker compose exec app php artisan test --filter=AppFeaturesTest
+```
+
+コマンドは、Mac のターミナルでも、Windows の PowerShell・コマンドプロンプト・Git Bash でも同じです。この問題のフォルダ（compose.yaml のあるフォルダ）で打ちます。
 
 ## 守ること
 
 - `tests/` と `database/seeders/` は書き換えないでください。採点では、配ったときのテストと見本のデータでテストを流します
-- 採点では、配ったテストに加えて、別のユーザー・別の本・別の日付のデータでも確かめます。報告に出てくる人や本の名前・id・日付に合わせて値を書き込む直し方では、そうした確かめの項目が×になります。原因を直してください
-- 採点は、Case ごとの確かめの項目（全部で20項目）に、1項目5点で付けます。どの Case から解いても構いません
+- 採点では、配ったテストに加えて、別のユーザー・別の本・別の日付のデータで確かめる採点用のテストも流します。報告に出てくる人や本の名前・id・日付に合わせて値を書き込む直し方では、採点用のテストが落ちます。原因を直してください
+- 採点の項目は Case ごとに1つ（全部で5項目）です。その Case の配ったテストと採点用のテストが全部通ったときだけ、その Case の点が付きます。1つでも落ちたら、その Case は0点です（部分点はありません）。どの Case から解いても構いません
 
-| Case | 題 | 項目 | 点 |
-|---|---|---|---|
-| 1 | 「いま貸出中の本」が空のまま | 3 | 15 |
-| 2 | ジャンル一覧に、本のないジャンルが出ない | 3 | 15 |
-| 3 | 「借りる」を押すとエラーの画面になる | 4 | 20 |
-| 4 | 自分の貸出の返却期限が、知らないうちに延びている | 5 | 25 |
-| 5 | 蔵書一覧で、SQL が本の数だけ実行される | 5 | 25 |
+| Case | 題 | 点 |
+|---|---|---|
+| 1 | 「いま貸出中の本」が空のまま | 15 |
+| 2 | ジャンル一覧に、本のないジャンルが出ない | 15 |
+| 3 | 「借りる」を押すとエラーの画面になる | 20 |
+| 4 | 自分の貸出の返却期限が、知らないうちに延びている | 25 |
+| 5 | 蔵書一覧で、SQL が本の数だけ実行される | 25 |
 
 合格は50点以上です。
 
@@ -47,13 +55,21 @@ docker compose exec app php artisan test
 >
 > このページには、まだ返されていない本が、返却期限の近い順に（タイトル・返却期限）並ぶはずです。
 
-確かめるテスト：`tests/Feature/Case1Test.php`
+確かめるテスト：`tests/Feature/Case1Test.php`。次のコマンドで、Case1 のテストだけを流せます
+
+```
+docker compose exec app php artisan test --filter=Case1Test
+```
 
 ## Case2：ジャンル一覧に、本のないジャンルが出ない（15点）
 
 > ジャンル一覧（/genres）に「詩集」が出ません。詩集はジャンルとして登録してありますが、まだ詩集の本は入っていません。本が0冊のジャンルも「0冊」と出してほしいです。ほかのジャンルの冊数は合っています。
 
-確かめるテスト：`tests/Feature/Case2Test.php`
+確かめるテスト：`tests/Feature/Case2Test.php`。次のコマンドで、Case2 のテストだけを流せます
+
+```
+docker compose exec app php artisan test --filter=Case2Test
+```
 
 ## Case3：「借りる」を押すとエラーの画面になる（20点）
 
@@ -61,7 +77,11 @@ docker compose exec app php artisan test
 >
 > 借りたら、返却期限は借りた日の14日後になり、「自分の貸出」（/loans）に出るはずです。
 
-確かめるテスト：`tests/Feature/Case3Test.php`
+確かめるテスト：`tests/Feature/Case3Test.php`。次のコマンドで、Case3 のテストだけを流せます
+
+```
+docker compose exec app php artisan test --filter=Case3Test
+```
 
 ## Case4：自分の貸出の返却期限が、知らないうちに延びている（25点）
 
@@ -69,7 +89,11 @@ docker compose exec app php artisan test
 >
 > 「返す」のほうは、ほかの人が送ると 403 で止まります。延長も同じように止めてください。
 
-確かめるテスト：`tests/Feature/Case4Test.php`（佐藤さんのログインで田中さんの貸出に延長のリクエストを送る操作を、テストが再現しています）
+確かめるテスト：`tests/Feature/Case4Test.php`（佐藤さんのログインで田中さんの貸出に延長のリクエストを送る操作を、テストが再現しています）。次のコマンドで、Case4 のテストだけを流せます
+
+```
+docker compose exec app php artisan test --filter=Case4Test
+```
 
 ## Case5：蔵書一覧で、SQL が本の数だけ実行される（25点）
 
@@ -77,10 +101,14 @@ docker compose exec app php artisan test
 >
 > 本が増えても、SQL の本数が増えないようにしてください。
 
-確かめるテスト：`tests/Feature/Case5Test.php`
+確かめるテスト：`tests/Feature/Case5Test.php`。次のコマンドで、Case5 のテストだけを流せます
+
+```
+docker compose exec app php artisan test --filter=Case5Test
+```
 
 ---
 
 ## 採点
 
-45分が終わったら、ペアで採点します。運営が配る採点のコマンドを、ペアの相手があなたの PC で流し、20項目の ○/× を採点表に入れます（1人5分ほど）。手順は README.md の「採点」と、配られる採点シートにあります。
+45分が終わったら、ペアで採点します。運営が配る採点のコマンドを、あなたが自分の PC で流し、画面共有で結果をペアの相手に見せます。結果には、Case ごとの ○/× と点、合計が出ます。相手が、結果の先頭の指紋と Case ごとの ○/× を見て、採点フォームに入れます（1人5分ほど）。手順は README.md の「採点」と、配られる採点シートにあります。

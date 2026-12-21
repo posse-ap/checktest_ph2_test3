@@ -4,7 +4,7 @@ namespace Tests\Feature;
 
 use Tests\TestCase;
 
-// Case1：「いま貸出中の本」が空のまま（問題.md の Case1）
+// Case1：「いま貸出中の本」が空のまま（problem.md の Case1）
 class Case1Test extends TestCase
 {
     public function test_まだ返されていない本が返却期限の近い順に出る(): void

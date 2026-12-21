@@ -4,7 +4,7 @@ namespace Tests\Feature;
 
 use Tests\TestCase;
 
-// Case3：「借りる」を押すとエラー画面になる（問題.md の Case3）
+// Case3：「借りる」を押すとエラー画面になる（problem.md の Case3）
 class Case3Test extends TestCase
 {
     public function test_借りると14日後の返却期限で記録され_自分の貸出に出る(): void

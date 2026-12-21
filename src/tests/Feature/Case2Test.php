@@ -4,7 +4,7 @@ namespace Tests\Feature;
 
 use Tests\TestCase;
 
-// Case2：ジャンル一覧に、本のないジャンルが出ない（問題.md の Case2）
+// Case2：ジャンル一覧に、本のないジャンルが出ない（problem.md の Case2）
 class Case2Test extends TestCase
 {
     public function test_本が0冊のジャンルも0冊と出て_ほかの冊数は変わらない(): void

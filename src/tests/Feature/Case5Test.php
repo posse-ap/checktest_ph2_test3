@@ -4,7 +4,7 @@ namespace Tests\Feature;
 
 use Tests\TestCase;
 
-// Case5：蔵書一覧で、SQL が本の数だけ実行される（問題.md の Case5）
+// Case5：蔵書一覧で、SQL が本の数だけ実行される（problem.md の Case5）
 class Case5Test extends TestCase
 {
     public function test_本が増えても蔵書一覧のSQLの本数は変わらない(): void
